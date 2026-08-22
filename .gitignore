@@ -1,0 +1,10 @@
+# User-provided datasets and locally generated extracts
+*.xlsx
+*.xls
+data.js
+extract-data.ps1
+
+# Local system/editor files
+.DS_Store
+Thumbs.db
+.vscode/

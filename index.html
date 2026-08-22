@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071b35">
+  <title>Forecast Pulse — Samsung HA</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-v2.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Forecast Pulse home">
+      <img src="samsung-logo-png-transparent.png" alt="Samsung"><span></span>
+      <div><strong>Forecast Pulse</strong><small>HA · Weekly intelligence</small></div>
+    </a>
+    <nav aria-label="Dashboard sections">
+      <button class="nav-link active" data-target="overview">Overview</button>
+      <button class="nav-link" data-target="diagnostics">Diagnostics</button>
+      <button class="nav-link" data-target="details">Weekly detail</button>
+    </nav>
+    <button class="upload-button" id="openUpload"><span>＋</span> Upload Excel</button>
+  </header>
+
+  <main>
+    <div class="filter-dock" aria-label="Dashboard filters">
+      <div class="filter-group business-choice"><label>Business</label><div class="segmented" id="categoryFilter"><button data-value="REF" class="active">REF</button><button data-value="WM">WM</button></div></div>
+      <div class="hairline"></div>
+      <div class="filter-group"><label>Year</label><select id="yearFilter"></select></div>
+      <div class="filter-group segment-filter"><label>Segment</label><select id="segmentFilter"><option value="ALL">All segments</option></select></div>
+      <div class="filter-group"><label>View</label><select id="horizonFilter"><option value="f4">4-week forecast</option><option value="f8">8-week forecast</option><option value="f12">12-week forecast</option></select></div>
+      <div class="filter-group"><label>Period</label><select id="periodFilter"><option value="custom">Custom range</option><option value="13" selected>Last 13 weeks</option><option value="26">Last 26 weeks</option><option value="53">Full year</option></select></div>
+      <div class="filter-group week-range"><label>Weeks</label><div class="dual-range"><div class="range-track"></div><input id="weekFrom" type="range" min="1" max="53" value="41" aria-label="Starting week"><input id="weekFilter" type="range" min="1" max="53" value="53" aria-label="Ending week"></div><output id="weekOutput">W41–W53</output></div>
+      <button class="reset" id="resetFilters" title="Reset filters">↻</button>
+    </div>
+    <section id="overview" class="section active">
+      <div class="hero-row">
+        <div>
+          <div class="eyebrow">FORECAST CONTROL ROOM <span>•</span> FY26</div>
+          <h1>See the miss.<br><em>Understand the why.</em></h1>
+          <p>One calm view of forecast accuracy, directional bias and the accounts that need attention—built around Samsung working weeks.</p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true"><span class="orbit o1"></span><span class="orbit o2"></span><div><b id="heroScore">—</b><small>accuracy</small></div></div>
+      </div>
+
+      <div class="kpi-grid" id="kpis"></div>
+
+      <div class="overview-grid">
+        <article class="card trend-card">
+          <div class="card-head"><div><span class="mini-title">WEEKLY SIGNAL</span><h2>Forecast snapshots compared</h2></div><div class="chart-head-right"><div class="chart-toggle" id="compareToggle"><button data-compare="false" class="active">Selected</button><button data-compare="true">Compare 4W / 8W / 12W</button></div><div class="legend" id="trendLegend"></div></div></div>
+          <div id="trendChart" class="chart"></div>
+          <div id="trendInsight" class="chart-insight"></div>
+        </article>
+        <article class="card attention-card">
+          <div class="card-head"><div><span class="mini-title">EXCEPTION FINDER</span><h2 id="attentionTitle">Largest misses to investigate</h2><small class="method-note" id="attentionMethod">Individual weeks furthest from the agreed 100% target.</small></div><div class="help" data-help="No median, average, or anomaly model is used here. This list simply ranks individual visible segment-week results by their absolute distance from the agreed 100% Forecast ÷ Actual target. The previous week's result is shown only as context.">?</div></div>
+          <div id="attentionList" class="attention-list"></div>
+        </article>
+      </div>
+
+      <article class="card narrative-card">
+        <div class="spark-mark">✦</div>
+        <div><span class="mini-title">THIS PERIOD, IN PLAIN LANGUAGE</span><p id="narrative">Reading the weekly signal…</p></div>
+        <button data-go="diagnostics">Open the evidence <span>→</span></button>
+      </article>
+    </section>
+
+    <section id="diagnostics" class="section">
+      <div class="section-title"><div><span class="eyebrow">DEEP DIVE</span><h1>Diagnostics, without the noise.</h1><p>Test whether forecasts are converging, spot persistent bias, and locate recurring weekly patterns.</p></div><button class="back-overview" data-go="overview">← Overview</button></div>
+      <div class="diag-grid">
+        <article class="card convergence-card"><div class="card-head"><div><span class="mini-title">QUESTION 01 · FORECAST CONVERGENCE</span><h2>Do forecasts become more accurate as the sales week gets closer?</h2></div><div class="help" data-help="Compares each actual sales week with forecasts submitted 12, 8 and 4 weeks beforehand. A move toward 100% means the forecast is converging.">?</div></div><div id="convergenceChart"></div><p id="convergenceNote" class="footnote"></p></article>
+        <article class="card bias-card"><div class="card-head"><div><span class="mini-title">QUESTION 02 · DIRECTION</span><h2>Do we usually promise too much or too little?</h2></div><div class="help" data-help="Over-forecast means forecast ÷ actual is above 100%. Under-forecast means it is below 100%. Both directions can create operational risk.">?</div></div><div id="biasChart"></div><div id="biasSummary" class="bias-summary"></div></article>
+        <article class="card heat-card"><div class="card-head"><div><span class="mini-title">QUESTION 03 · REPEATED PATTERNS</span><h2>Which segments miss repeatedly—and in which working weeks?</h2></div><div class="head-actions"><div class="legend heat-legend"><span>Risk</span><i></i><span>On target</span></div><div class="help" data-help="Each square is forecast ÷ actual for one segment and sales week. Green is 93–100.99%, orange is 85–92.99% or 101–110%, and red is outside those ranges.">?</div></div></div><div id="heatmap" class="heatmap"></div></article>
+        <article class="card movers-card"><div class="card-head"><div><span class="mini-title">QUESTION 04 · CHANGE IN ERROR</span><h2>Who moved closer to—or further from—100%?</h2></div><div class="help" data-help="This is not standard deviation. 'Percentage points closer' means the segment's average distance from 100% decreased. Example: moving from 115% to 105% is 10 percentage points closer to the target.">?</div></div><div id="movers"></div></article>
+      </div>
+    </section>
+
+    <section id="details" class="section">
+      <div class="section-title"><div><span class="eyebrow">SOURCE VIEW</span><h1>Every week. Every number.</h1><p>Audit the underlying actuals and forecast snapshots with the same filters.</p></div><button id="exportCsv" class="export">Export filtered CSV ↓</button></div>
+      <article class="card detail-card">
+        <div class="detail-tools"><div class="detail-control-stack"><div class="detail-control-row"><div class="detail-segments"><span>Show segments</span><div id="detailSegmentFilter" class="segment-pills"></div></div></div><p class="detail-explainer" id="detailExplainer"></p></div><div class="table-caption" id="tableCaption"></div></div>
+        <input id="tableSearch" type="hidden"><div class="table-wrap"><table class="simple-table"><thead><tr><th data-sort="week">Week</th><th data-sort="segment">Segment</th><th data-sort="actual">Actual</th><th id="forecastHead" data-sort="forecast">Forecast</th><th id="ratioHead" data-sort="forecastRatio">Accuracy Rate</th><th id="differenceHead" data-sort="difference">Units above / below actual</th></tr></thead><tbody id="dataBody"></tbody></table></div>
+        <div class="pagination" hidden><button id="prevPage">←</button><span id="pageInfo"></span><button id="nextPage">→</button></div>
+      </article>
+    </section>
+  </main>
+  <div id="tooltip" class="tooltip"></div>
+  <div class="upload-modal open" id="uploadModal" aria-hidden="false"><div class="upload-panel"><button class="modal-close" id="closeUpload">×</button><span class="eyebrow">FORECAST PULSE TEMPLATE</span><h2>Start with your Excel file.</h2><p>No dashboard data is loaded yet. Drop a workbook containing <b>REF AR</b>, <b>WM AR</b>, or both. Once validated, the dashboard will build its filters, scales and insights from your file only.</p><label class="drop-zone" id="dropZone"><input id="fileInput" type="file" accept=".xlsx,.xls"><span class="upload-glyph">↑</span><strong>Drop Excel here</strong><small>or click to browse · .xlsx / .xls</small></label><div class="upload-loader" id="uploadLoader" aria-live="polite"><div class="logo-progress"><img src="samsung-logo-png-transparent.png" alt=""><div class="logo-fill"><img src="samsung-logo-png-transparent.png" alt=""></div></div><strong>Building your dashboard</strong><small>The logo fills as your workbook becomes ready.</small></div><div class="upload-state" id="uploadState"></div><div class="privacy-note">Your file stays in this browser session.</div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="app.js"></script>
+</body>
+</html>
