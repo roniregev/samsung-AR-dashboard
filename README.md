@@ -4,7 +4,14 @@ A browser-based Samsung HA dashboard for reviewing REF and WM forecast accuracy 
 
 ## Run
 
-Open `index.html` in Chrome or Edge, then drag an Excel workbook into the upload window. An internet connection is required to load the Excel reader library.
+Open `index.html` in Chrome or Edge. The default import method does not require file access:
+
+1. Choose MAX or Newpan.
+2. In the worksheet tab named `REF AR` (not `REF data`), select the complete data area, copy it, and paste it into Step 1.
+3. Continue and repeat with `WM AR` (not `WM data`) in Step 2.
+4. Select **Build dashboard**. Either REF or WM may be left blank when it is not needed.
+
+The workbook option remains available as a fallback. It requires browser file access and an internet connection to load the Excel reader library.
 
 ## Expected workbook
 
@@ -18,6 +25,10 @@ The workbook should contain a sheet named `REF AR`, `WM AR`, or both. Each sheet
 - Forecast made 12 weeks earlier
 
 The included importer carries merged year/week values forward and converts WM segment `7KG+` to `7KG-`.
+
+The WM segment list is data-driven and supports `Combo`, `Dryer`, `11KG+`, `10KG`, `9KG`, `8KG`, and `7KG-`. An Actual of zero is treated as missing only when all supplied A/R fields are blank or dashes. If an A/R percentage is supplied, zero remains a genuine Actual and that supplied achievement rate is used. Missing records are excluded from calculations and shown as gaps in charts.
+
+For pasted data, select MAX or Newpan in Step 1. For workbook import, the customer is detected from the filename.
 
 ## Main calculation
 
@@ -39,4 +50,4 @@ Values above 100% represent over-forecasting; values below 100% represent under-
 - Sortable weekly detail with multi-segment selection
 - Filtered CSV export
 
-Uploaded files are processed locally in the browser and are not sent to a server.
+Pasted cells and opened workbooks are processed locally in the browser and are not sent to a server.
