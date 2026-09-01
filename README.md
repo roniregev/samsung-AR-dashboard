@@ -26,16 +26,16 @@ The workbook should contain a sheet named `REF AR`, `WM AR`, or both. Each sheet
 
 The included importer carries merged year/week values forward and converts WM segment `7KG+` to `7KG-`.
 
-The WM segment list is data-driven and supports `Combo`, `Dryer`, `11KG+`, `10KG`, `9KG`, `8KG`, and `7KG-`. An Actual of zero is treated as missing only when all supplied A/R fields are blank or dashes. If an A/R percentage is supplied, zero remains a genuine Actual and that supplied achievement rate is used. Missing records are excluded from calculations and shown as gaps in charts.
+The WM segment list is data-driven and supports `Combo`, `Dryer`, `11KG+`, `10KG`, `9KG`, `8KG`, and `7KG-`. A blank or `-` Actual is missing; numeric `0` is a genuine Actual of zero units. Missing records are excluded from calculations and shown as gaps in charts.
 
 For pasted data, select MAX or Newpan in Step 1. For workbook import, the customer is detected from the filename.
 
 ## Main calculation
 
-`Accuracy Rate = Forecast ÷ Actual`
+Supplied A/R percentages are used as entered. When A/R is absent, the dashboard normally calculates `Forecast ÷ Actual`. Under the zero-forecast business rule, a positive Actual with Forecast `0` uses an effective forecast of `1` (`Actual ÷ 1`), so Actual `4` produces `400%`.
 
-- Green: 93–100.99%
-- Orange: 85–92.99% or 101–110%
+- Green: 90–110%
+- Orange: 70–89.99% or 110.01–130%
 - Red: outside those ranges
 
 Values above 100% represent over-forecasting; values below 100% represent under-forecasting.
